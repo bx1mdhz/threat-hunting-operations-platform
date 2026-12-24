@@ -1,0 +1,7 @@
+<!doctype html><title>Dashboard</title>
+<link rel="stylesheet" href="/static/style.css">
+<h1>Dashboard</h1><p><a href="/">New audit</a></p>
+<p>Audits: {{trend.count}} · Best: {{trend.best}} · Worst: {{trend.worst}} · Trend delta: {{trend.delta}}</p>
+<p>Score history: {{trend.scores|join(' → ')}}</p>
+<ul>{% for h in history %}<li><a href="/audit/{{h.id}}">#{{h.id}} {{h.name}} — {{h.score}}/100 ({{h.grade}})</a> {{h.created_at}}</li>{% endfor %}</ul>
+<footer><img src="/static/signature.svg" alt="KADIM Mohamed" height="40"><p>By KADIM Mohamed</p></footer>

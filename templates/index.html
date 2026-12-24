@@ -1,0 +1,12 @@
+<!doctype html><title>Threat Hunting Operations Platform</title>
+<link rel="stylesheet" href="/static/style.css">
+<h1>Threat Hunting Operations Platform</h1><p>BIG: threat-hunting operations platform — charter, telemetry coverage, hypotheses, ATT&CK mapping, detection conversion and metrics, with dashboard, history and reports. Flask + SQLite.</p><a href="/dashboard">Dashboard</a><a href="/dashboard">Dashboard</a>
+{% if error %}<p class="err">{{error}}</p>{% endif %}
+<form method="post" action="/audit" enctype="multipart/form-data">
+<label>Name <input name="name" value="My audit"></label>
+<label>Paste threat-hunting programme answers as key=yes/no or key=number (one per line)<textarea name="input" rows="14" placeholder="{{example}}"></textarea></label>
+<label>Or upload file <input type="file" name="file"></label>
+<button type="submit">Audit</button></form>
+<h2>Demos</h2>{% for d in demos %}<form method="post" action="/audit"><input type="hidden" name="demo" value="{{d}}"><button>{{d}}</button></form>{% endfor %}
+<h2>History</h2><ul>{% for h in history %}<li><a href="/audit/{{h.id}}">#{{h.id}} {{h.name}} — {{h.score}}/100 ({{h.grade}})</a> {{h.created_at}}</li>{% endfor %}</ul>
+<footer><img src="/static/signature.svg" alt="KADIM Mohamed" height="40"><p>By KADIM Mohamed — defensive/offline, your own systems only.</p></footer>
